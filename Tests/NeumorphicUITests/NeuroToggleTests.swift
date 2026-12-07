@@ -83,8 +83,9 @@ final class NeuroToggleTests: XCTestCase {
 
         let plain = try XCTUnwrap(pixels(toggle()))
         let viaEnvironment = try XCTUnwrap(pixels(toggle().neumorphicTheme(themed)))
-        let explicit = try XCTUnwrap(pixels(
-            NeuroToggle(icon: "star", iconFilled: "star.fill", isOn: .constant(false), theme: themed)))
+        let explicit = try XCTUnwrap(
+            pixels(
+                NeuroToggle(icon: "star", iconFilled: "star.fill", isOn: .constant(false), theme: themed)))
 
         XCTAssertNotEqual(plain, viaEnvironment, "environment theme must reach the toggle")
         XCTAssertEqual(viaEnvironment, explicit)
@@ -92,11 +93,13 @@ final class NeuroToggleTests: XCTestCase {
 
     func testExplicitThemeBeatsEnvironmentTheme() throws {
         let explicit = NeumorphicTheme(cornerRadius: 45)
-        let withEnvironment = try XCTUnwrap(pixels(
-            NeuroToggle(icon: "star", iconFilled: "star.fill", isOn: .constant(false), theme: explicit)
-                .neumorphicTheme(NeumorphicTheme(cornerRadius: 0))))
-        let withoutEnvironment = try XCTUnwrap(pixels(
-            NeuroToggle(icon: "star", iconFilled: "star.fill", isOn: .constant(false), theme: explicit)))
+        let withEnvironment = try XCTUnwrap(
+            pixels(
+                NeuroToggle(icon: "star", iconFilled: "star.fill", isOn: .constant(false), theme: explicit)
+                    .neumorphicTheme(NeumorphicTheme(cornerRadius: 0))))
+        let withoutEnvironment = try XCTUnwrap(
+            pixels(
+                NeuroToggle(icon: "star", iconFilled: "star.fill", isOn: .constant(false), theme: explicit)))
         XCTAssertEqual(withEnvironment, withoutEnvironment)
     }
 }

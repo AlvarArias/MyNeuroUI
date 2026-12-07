@@ -122,8 +122,13 @@ final class NeuroSegmentedControlTests: XCTestCase {
         var written: [Int] = []
         var stored = 0
         let control = NeuroSegmentedControl(
-            selection: Binding(get: { stored }, set: { stored = $0; written.append($0) }), titles: titles)
-        control.segments.forEach { control.select($0) }
+            selection: Binding(
+                get: { stored },
+                set: {
+                    stored = $0
+                    written.append($0)
+                }), titles: titles)
+        for segment in control.segments { control.select(segment) }
         // Segment 0 is already selected, so only 1 and 2 are written.
         XCTAssertEqual(written, [1, 2])
     }
@@ -185,12 +190,18 @@ final class NeuroSegmentedControlTests: XCTestCase {
 
     func testSegmentHeightChangesRenderedHeight() throws {
         let short = try XCTUnwrap(
-            ImageRenderer(content: NeuroSegmentedControl(selection: .constant(0), titles: titles, tint: .blue)
-                .frame(width: 300)).cgImage)
+            ImageRenderer(
+                content: NeuroSegmentedControl(selection: .constant(0), titles: titles, tint: .blue)
+                    .frame(width: 300)
+            ).cgImage)
         let tall = try XCTUnwrap(
-            ImageRenderer(content: NeuroSegmentedControl(
-                selection: .constant(0), segments: titles.enumerated().map { NeuroSegment($0.element, value: $0.offset) },
-                segmentHeight: 60).frame(width: 300)).cgImage)
+            ImageRenderer(
+                content: NeuroSegmentedControl(
+                    selection: .constant(0),
+                    segments: titles.enumerated().map { NeuroSegment($0.element, value: $0.offset) },
+                    segmentHeight: 60
+                ).frame(width: 300)
+            ).cgImage)
         XCTAssertGreaterThan(tall.height, short.height)
     }
 

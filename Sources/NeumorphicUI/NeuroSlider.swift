@@ -167,7 +167,7 @@ public struct NeuroSlider: View {
                     .frame(width: knobSize, height: knobSize)
                     .neumorphicSurface(theme: knobRelief, isPressed: isDragging)
                     #if os(tvOS)
-                    .modifier(KnobFocusScale(scale: Self.focusedKnobScale, theme: resolved))
+                .modifier(KnobFocusScale(scale: Self.focusedKnobScale, theme: resolved))
                     #endif
                     .offset(x: knobX)
                     .animation(resolved.animation(reduceMotion: reduceMotion), value: isDragging)
@@ -190,12 +190,13 @@ public struct NeuroSlider: View {
             #endif
         }
         .frame(height: height)
-        .modifier(SliderAccessibility(
-            label: accessibilityLabel,
-            fraction: fraction,
-            adjust: { direction in
-                value = Self.adjusted(value, direction: direction, in: range, step: step)
-            }))
+        .modifier(
+            SliderAccessibility(
+                label: accessibilityLabel,
+                fraction: fraction,
+                adjust: { direction in
+                    value = Self.adjusted(value, direction: direction, in: range, step: step)
+                }))
     }
 }
 

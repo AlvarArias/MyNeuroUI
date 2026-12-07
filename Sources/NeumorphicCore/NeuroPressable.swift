@@ -48,7 +48,7 @@ public struct NeuroPressable<Content: View>: View {
         Button(action: action) {
             label(isPressed, theme)
                 #if os(tvOS)
-                .modifier(FocusScale(scale: Self.focusedScale, duration: theme.animationDuration))
+            .modifier(FocusScale(scale: Self.focusedScale, duration: theme.animationDuration))
                 #endif
         }
         #if os(tvOS)
@@ -61,11 +61,13 @@ public struct NeuroPressable<Content: View>: View {
         .buttonStyle(.plain)
         // Touch-down feedback. tvOS has no press-and-hold gesture API (see above): there
         // focus is the feedback and `action` fires on select.
-        .onLongPressGesture(minimumDuration: 0, maximumDistance: .infinity, pressing: { pressing in
-            withAnimation(Self.pressAnimation(theme: theme, reduceMotion: reduceMotion)) {
-                isPressed = pressing
-            }
-        }, perform: {})
+        .onLongPressGesture(
+            minimumDuration: 0, maximumDistance: .infinity,
+            pressing: { pressing in
+                withAnimation(Self.pressAnimation(theme: theme, reduceMotion: reduceMotion)) {
+                    isPressed = pressing
+                }
+            }, perform: {})
         #endif
     }
 }

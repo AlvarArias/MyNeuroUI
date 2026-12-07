@@ -18,27 +18,29 @@ final class NeuroPressableTests: XCTestCase {
 
     func testStoresExplicitTheme() {
         let theme = NeumorphicTheme(cornerRadius: 9)
-        let pressable = NeuroPressable(theme: theme, action: {}) { _, _ in Text("x") }
+        let pressable = NeuroPressable(theme: theme, action: {}, label: { _, _ in Text("x") })
         XCTAssertEqual(pressable.explicitTheme, theme)
     }
 
     func testNoThemeMeansNoExplicitTheme() {
-        let pressable = NeuroPressable(action: {}) { _, _ in Text("x") }
+        let pressable = NeuroPressable(action: {}, label: { _, _ in Text("x") })
         XCTAssertNil(pressable.explicitTheme)
     }
 
     func testActionIsInvoked() {
         var count = 0
-        let pressable = NeuroPressable(action: { count += 1 }) { _, _ in Text("x") }
+        let pressable = NeuroPressable(action: { count += 1 }, label: { _, _ in Text("x") })
         pressable.action()
         pressable.action()
         XCTAssertEqual(count, 2)
     }
 
     func testRendersLabelWithResolvedTheme() {
-        let view = NeuroPressable(theme: NeumorphicTheme(cornerRadius: 12), action: {}) { isPressed, theme in
-            Text("\(isPressed) \(theme.cornerRadius)").frame(width: 60, height: 30)
-        }
+        let view = NeuroPressable(
+            theme: NeumorphicTheme(cornerRadius: 12), action: {},
+            label: { isPressed, theme in
+                Text("\(isPressed) \(theme.cornerRadius)").frame(width: 60, height: 30)
+            })
         XCTAssertNotNil(ImageRenderer(content: view).cgImage)
     }
 

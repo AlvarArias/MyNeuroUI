@@ -153,9 +153,10 @@ final class NeumorphicCoreTests: XCTestCase {
     func testInsetInRoundedRectangleMatchesDefaultInset() throws {
         let theme = NeumorphicTheme.default
         let byDefault = try XCTUnwrap(pixels(Color.clear.frame(width: 100, height: 60).neumorphicInset()))
-        let explicit = try XCTUnwrap(pixels(
-            Color.clear.frame(width: 100, height: 60)
-                .neumorphicInset(in: RoundedRectangle(cornerRadius: theme.cornerRadius))))
+        let explicit = try XCTUnwrap(
+            pixels(
+                Color.clear.frame(width: 100, height: 60)
+                    .neumorphicInset(in: RoundedRectangle(cornerRadius: theme.cornerRadius))))
         XCTAssertEqual(byDefault, explicit)
     }
 

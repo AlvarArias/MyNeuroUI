@@ -14,7 +14,8 @@ public struct NeumorphicSurface: ViewModifier {
 
     public func body(content: Content) -> some View {
         let radius = isPressed ? theme.pressedShadowRadius : theme.normalShadowRadius
-        return content
+        return
+            content
             .scaleEffect(isPressed ? 0.95 : 1.0)
             .shadow(
                 color: theme.shadowColor.opacity(NeumorphicOpacity.surfaceShadow(isPressed: isPressed)),

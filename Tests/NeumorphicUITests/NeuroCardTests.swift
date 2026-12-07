@@ -48,7 +48,9 @@ final class NeuroCardTests: XCTestCase {
         let explicit = NeumorphicTheme(cornerRadius: 45)
         let body = { Color.clear.frame(width: 60, height: 60) }
         let withEnvironment = try XCTUnwrap(
-            pixels(NeuroCard(padding: 40, theme: explicit, content: body).neumorphicTheme(NeumorphicTheme(cornerRadius: 0))))
+            pixels(
+                NeuroCard(padding: 40, theme: explicit, content: body).neumorphicTheme(NeumorphicTheme(cornerRadius: 0))
+            ))
         let without = try XCTUnwrap(pixels(NeuroCard(padding: 40, theme: explicit, content: body)))
         XCTAssertEqual(withEnvironment, without)
     }

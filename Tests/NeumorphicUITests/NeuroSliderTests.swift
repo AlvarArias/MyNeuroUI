@@ -141,9 +141,11 @@ final class NeuroSliderTests: XCTestCase {
 
     func testRenderedHeightIsTheTallerOfKnobAndTrack() throws {
         let tallKnob = try XCTUnwrap(
-            ImageRenderer(content: NeuroSlider(value: .constant(0.5), thickness: 10, knobSize: 44).frame(width: 240)).cgImage)
+            ImageRenderer(content: NeuroSlider(value: .constant(0.5), thickness: 10, knobSize: 44).frame(width: 240))
+                .cgImage)
         let tallTrack = try XCTUnwrap(
-            ImageRenderer(content: NeuroSlider(value: .constant(0.5), thickness: 60, knobSize: 20).frame(width: 240)).cgImage)
+            ImageRenderer(content: NeuroSlider(value: .constant(0.5), thickness: 60, knobSize: 20).frame(width: 240))
+                .cgImage)
         XCTAssertEqual(tallKnob.height, 44)
         XCTAssertEqual(tallTrack.height, 60)
     }

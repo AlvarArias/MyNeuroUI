@@ -1,8 +1,8 @@
 #!/bin/sh
 # Enable with: git config core.hooksPath .githooks
 set -e
-echo "swift format lint (warnings only)…"
-swift format lint -r Sources Tests || true
+echo "swift format lint --strict…"
+swift format lint --strict -r Sources Tests
 echo "swift build…"
 swift build
 echo "swift test…"
